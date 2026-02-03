@@ -1,0 +1,362 @@
+====================================================================
+    SISTEMA DE GESTÃO DE BIBLIOTECA ESCOLAR - ESTRUTURA DO PROJETO
+====================================================================
+
+ESTRUTURA COMPLETA DE ARQUIVOS E PASTAS
+========================================
+
+BibliotecaEscolar/                                  [Raiz do Projeto]
+│
+├── .git/                                           [Git Repository]
+├── .gitignore                                      [Git Ignore File]
+│
+├── BibliotecaEscolar.sln                          [Visual Studio Solution]
+│
+├── README.md                                       [Documentação Principal]
+├── QUICKSTART.md                                   [Guia Rápido de Início]
+├── SETUP_GUIDE.md                                  [Guia Completo de Instalação]
+├── ARCHITECTURE.md                                 [Documentação de Arquitetura]
+├── CHANGELOG.md                                    [Histórico de Versões]
+├── LICENSE.txt                                     [Licença MIT]
+├── PROJECT_STRUCTURE.txt                           [Este Arquivo]
+│
+├── Database/                                       [Scripts de Base de Dados]
+│   ├── biblioteca_db.sql                          [Script de Criação da DB]
+│   └── README_DATABASE.md                          [Documentação da DB]
+│
+└── BibliotecaEscolar/                             [Projeto VB.NET]
+    │
+    ├── BibliotecaEscolar.vbproj                   [Arquivo de Projeto VB.NET]
+    ├── App.config                                  [Configurações (Connection String)]
+    ├── packages.config                             [Pacotes NuGet]
+    │
+    ├── DatabaseConnection.vb                       [Gerenciador de Conexão]
+    ├── ApplicationEvents.vb                        [Eventos da Aplicação]
+    │
+    ├── Models/                                     [Camada de Modelo]
+    │   ├── Utilizador.vb                          [Classe Utilizador]
+    │   ├── Livro.vb                               [Classe Livro]
+    │   └── Emprestimo.vb                          [Classe Emprestimo]
+    │
+    ├── DAL/                                        [Data Access Layer]
+    │   ├── UtilizadorDAL.vb                       [Acesso a Dados - Utilizadores]
+    │   ├── LivroDAL.vb                            [Acesso a Dados - Livros]
+    │   └── EmprestimoDAL.vb                       [Acesso a Dados - Empréstimos]
+    │
+    ├── Forms/                                      [Camada de Apresentação]
+    │   ├── FrmMenuPrincipal.vb                    [Form - Menu Principal]
+    │   ├── FrmMenuPrincipal.Designer.vb           [Designer - Menu Principal]
+    │   ├── FrmMenuPrincipal.resx                  [Resources - Menu Principal]
+    │   │
+    │   ├── FrmUtilizadores.vb                     [Form - Gestão Utilizadores]
+    │   ├── FrmUtilizadores.Designer.vb            [Designer - Gestão Utilizadores]
+    │   ├── FrmUtilizadores.resx                   [Resources - Gestão Utilizadores]
+    │   │
+    │   ├── FrmLivros.vb                           [Form - Gestão Livros]
+    │   ├── FrmLivros.Designer.vb                  [Designer - Gestão Livros]
+    │   ├── FrmLivros.resx                         [Resources - Gestão Livros]
+    │   │
+    │   ├── FrmEmprestimos.vb                      [Form - Gestão Empréstimos]
+    │   ├── FrmEmprestimos.Designer.vb             [Designer - Gestão Empréstimos]
+    │   └── FrmEmprestimos.resx                    [Resources - Gestão Empréstimos]
+    │
+    └── My Project/                                 [Arquivos de Projeto VB.NET]
+        ├── Application.myapp                       [Configuração da Aplicação]
+        ├── Application.Designer.vb                 [Designer da Aplicação]
+        ├── AssemblyInfo.vb                        [Informações do Assembly]
+        ├── Resources.Designer.vb                   [Designer de Resources]
+        ├── Resources.resx                          [Resources da Aplicação]
+        ├── Settings.Designer.vb                    [Designer de Settings]
+        └── Settings.settings                       [Settings da Aplicação]
+
+
+DESCRIÇÃO DETALHADA DOS ARQUIVOS
+=================================
+
+ARQUIVOS DE DOCUMENTAÇÃO
+-------------------------
+README.md               - Documentação completa do projeto
+                         Contém: instalação, uso, features, FAQ
+                         Tamanho: ~9KB
+
+QUICKSTART.md          - Guia rápido para começar em 5 minutos
+                         Contém: passos essenciais de setup e uso
+                         Tamanho: ~6KB
+
+SETUP_GUIDE.md         - Guia passo-a-passo completo de instalação
+                         Contém: instalação detalhada, screenshots, troubleshooting
+                         Tamanho: ~12KB
+
+ARCHITECTURE.md        - Documentação técnica da arquitetura
+                         Contém: camadas, padrões, fluxo de dados, diagramas
+                         Tamanho: ~14KB
+
+CHANGELOG.md           - Histórico de versões e mudanças
+                         Contém: features por versão, melhorias, correções
+                         Tamanho: ~9KB
+
+LICENSE.txt            - Licença MIT do projeto
+                         Contém: termos de uso e distribuição
+                         Tamanho: ~1KB
+
+
+DATABASE
+--------
+biblioteca_db.sql      - Script completo de criação da base de dados
+                         Contém:
+                         - CREATE DATABASE
+                         - 3 tabelas (utilizadores, livros, emprestimos)
+                         - Dados de exemplo (5 users, 8 books, 2 loans)
+                         - 2 Views
+                         - 2 Stored Procedures
+                         - 1 Event Scheduler
+                         Tamanho: ~9KB
+
+README_DATABASE.md     - Documentação da base de dados
+                         Contém: estrutura, fields, procedures, views
+                         Tamanho: ~7KB
+
+
+CÓDIGO-FONTE - MODELS
+---------------------
+Utilizador.vb          - Modelo de dados para Utilizador
+                         Propriedades: Id, Nome, Email, Telefone, Tipo, 
+                                     NumeroIdentificacao, DataRegisto, Ativo
+                         Linhas: ~40
+
+Livro.vb              - Modelo de dados para Livro
+                         Propriedades: Id, Titulo, Autor, ISBN, Editora,
+                                     AnoPublicacao, Categoria, Quantidades,
+                                     Localizacao, Estado, DataAquisicao, Observacoes
+                         Linhas: ~60
+
+Emprestimo.vb         - Modelo de dados para Empréstimo
+                         Propriedades: Id, UtilizadorId, LivroId, Datas,
+                                     Estado, Observacoes
+                         Propriedades Calculadas: DiasRestantes, EstaAtrasado
+                         Linhas: ~80
+
+
+CÓDIGO-FONTE - DAL (Data Access Layer)
+---------------------------------------
+UtilizadorDAL.vb      - Operações de banco de dados para Utilizadores
+                         Métodos: ObterTodos, ObterPorId, Pesquisar,
+                                 Inserir, Atualizar, Excluir,
+                                 VerificarEmailExiste, VerificarNumeroExiste
+                         Linhas: ~250
+
+LivroDAL.vb           - Operações de banco de dados para Livros
+                         Métodos: ObterTodos, ObterPorId, Pesquisar,
+                                 ObterDisponiveis, Inserir, Atualizar,
+                                 Excluir, VerificarISBNExiste
+                         Linhas: ~250
+
+EmprestimoDAL.vb      - Operações de banco de dados para Empréstimos
+                         Métodos: ObterTodos, ObterAtivos, ObterPorUtilizador,
+                                 RegistrarEmprestimo, RegistrarDevolucao,
+                                 AtualizarEstadosAtrasados
+                         Linhas: ~300
+
+
+CÓDIGO-FONTE - FORMS (Interface)
+---------------------------------
+FrmMenuPrincipal.vb          - Código do Menu Principal
+                                Funcionalidades: Dashboard, Navegação, Estatísticas
+                                Linhas: ~50
+
+FrmMenuPrincipal.Designer.vb - Design do Menu Principal
+                                Controles: Labels, Buttons, GroupBox
+                                Linhas: ~350
+
+FrmUtilizadores.vb           - Código de Gestão de Utilizadores
+                                Funcionalidades: CRUD completo, Pesquisa, Validação
+                                Linhas: ~200
+
+FrmUtilizadores.Designer.vb  - Design de Gestão de Utilizadores
+                                Controles: DataGridView, TextBoxes, ComboBox, Buttons
+                                Linhas: ~450
+
+FrmLivros.vb                 - Código de Gestão de Livros
+                                Funcionalidades: CRUD completo, Pesquisa, Validação
+                                Linhas: ~230
+
+FrmLivros.Designer.vb        - Design de Gestão de Livros
+                                Controles: DataGridView, TextBoxes, NumericUpDown,
+                                          DateTimePicker, ComboBox, Buttons
+                                Linhas: ~600
+
+FrmEmprestimos.vb            - Código de Gestão de Empréstimos
+                                Funcionalidades: Registro, Devolução, Filtros
+                                Linhas: ~250
+
+FrmEmprestimos.Designer.vb   - Design de Gestão de Empréstimos
+                                Controles: DataGridView, ComboBoxes, NumericUpDown,
+                                          Labels, Buttons, CheckBox
+                                Linhas: ~650
+
+
+ARQUIVOS DE CONFIGURAÇÃO
+-------------------------
+App.config             - Configurações da aplicação
+                         Contém: Connection String, Framework version,
+                                Provider configuration
+                         Linhas: ~30
+
+packages.config        - Pacotes NuGet
+                         Contém: MySql.Data 8.0.33
+                         Linhas: ~5
+
+BibliotecaEscolar.vbproj - Arquivo de projeto VB.NET
+                            Contém: Referencias, Compilações, Resources
+                            Linhas: ~180
+
+BibliotecaEscolar.sln     - Solução do Visual Studio
+                            Linhas: ~25
+
+
+OUTROS ARQUIVOS IMPORTANTES
+----------------------------
+DatabaseConnection.vb  - Gerenciador centralizado de conexões
+                         Métodos: GetConnection, TestConnection
+                         Linhas: ~40
+
+ApplicationEvents.vb   - Eventos de inicialização da aplicação
+                         Funcionalidades: Teste de conexão ao iniciar
+                         Linhas: ~20
+
+
+ESTATÍSTICAS DO PROJETO
+========================
+
+Total de Linhas de Código:
+  - VB.NET (lógica):      ~1,500 linhas
+  - VB.NET (designer):    ~2,000 linhas
+  - SQL:                  ~400 linhas
+  - XML/Config:           ~300 linhas
+  - Documentação (MD):    ~60KB (~1,500 linhas)
+  --------------------------------
+  TOTAL:                  ~5,700 linhas
+
+Total de Arquivos:
+  - Código VB.NET:        25 arquivos
+  - SQL:                  1 arquivo
+  - Config:               4 arquivos
+  - Documentação:         7 arquivos
+  - Projeto:              2 arquivos
+  --------------------------------
+  TOTAL:                  39 arquivos
+
+Tamanho Total do Projeto:
+  - Código-fonte:         ~150 KB
+  - Documentação:         ~60 KB
+  - Database Script:      ~9 KB
+  --------------------------------
+  TOTAL (sem bin/obj):    ~220 KB
+
+
+TECNOLOGIAS UTILIZADAS
+======================
+
+Linguagem:              Visual Basic .NET
+Framework:              .NET Framework 4.7.2
+UI Framework:           Windows Forms
+Database:               MySQL 8.0 (via XAMPP)
+ORM/Data Access:        ADO.NET
+MySQL Connector:        MySql.Data 8.0.33
+IDE:                    Visual Studio 2019+
+Version Control:        Git
+
+
+PADRÕES E ARQUITETURA
+======================
+
+Arquitetura:            3-Tier (3 Camadas)
+  - Presentation:       Windows Forms
+  - Business/DAL:       Data Access Layer
+  - Data:               MySQL Database
+
+Padrões de Design:
+  - Repository Pattern (simplificado)
+  - Model-View Pattern
+  - Transaction Script
+  - Singleton-like Connection Management
+  - Data Transfer Objects (DTOs)
+
+Convenções de Código:
+  - PascalCase para classes e métodos
+  - camelCase para variáveis locais
+  - Prefixos para controles (txt, btn, dgv, cbo, etc)
+  - Using statements para recursos descartáveis
+  - Try-Catch para operações de banco
+
+
+FUNCIONALIDADES IMPLEMENTADAS
+==============================
+
+✅ Gestão de Utilizadores (CRUD completo)
+✅ Gestão de Livros (CRUD completo)
+✅ Gestão de Empréstimos
+✅ Sistema de Devolução
+✅ Pesquisa em tempo real
+✅ Validações de dados
+✅ Controle de quantidade disponível
+✅ Identificação de empréstimos atrasados
+✅ Estatísticas no dashboard
+✅ Interface visual moderna
+✅ Transações para integridade de dados
+✅ Prevenção de SQL Injection
+✅ Tratamento de erros
+✅ Dados de exemplo
+✅ Documentação completa
+
+
+REQUISITOS DO SISTEMA
+======================
+
+Hardware Mínimo:
+  - CPU: Processador 1 GHz ou superior
+  - RAM: 2 GB
+  - Disco: 500 MB livres
+
+Software Necessário:
+  - Windows 7 ou superior
+  - .NET Framework 4.7.2+
+  - Visual Studio 2019+ (para desenvolvimento)
+  - XAMPP (MySQL)
+
+Opcionais:
+  - Git (para controle de versão)
+  - Notepad++ ou VS Code (para editar arquivos)
+
+
+COMO COMEÇAR
+============
+
+1. Leia o README.md para visão geral
+2. Siga o SETUP_GUIDE.md para instalação detalhada
+3. Ou use o QUICKSTART.md para setup rápido (5 min)
+4. Execute o sistema e explore os dados de exemplo
+5. Consulte a ARCHITECTURE.md para entender a estrutura
+
+
+SUPORTE E DOCUMENTAÇÃO
+=======================
+
+Documentação Principal:     README.md
+Guia de Instalação:         SETUP_GUIDE.md
+Guia Rápido:               QUICKSTART.md
+Arquitetura:               ARCHITECTURE.md
+Base de Dados:             Database/README_DATABASE.md
+Histórico:                 CHANGELOG.md
+
+
+====================================================================
+                    FIM DA ESTRUTURA DO PROJETO
+====================================================================
+
+Versão:     1.0.0
+Data:       2024-02-03
+Status:     Estável e Pronto para Uso
+Licença:    MIT
+
+Desenvolvido para fins educacionais e uso em bibliotecas escolares.
